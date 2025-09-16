@@ -1,0 +1,86 @@
+/* Home-style.css - calm ayurvedic theme */
+:root{
+  --bg-1: #f0efe6;
+  --bg-2: #e8f0ea;
+  --accent: #b88b5a; /* gentle herbal amber */
+  --muted: #6b6b6b;
+  --glass: rgba(255,255,255,0.6);
+  --font: 'Poppins', sans-serif;
+}
+*{ box-sizing:border-box; margin:0; padding:0; }
+html,body,#app{ height:100%; font-family:var(--font); color:#1a1a1a; }
+
+.page-root{
+  min-height:100vh;
+  background: linear-gradient(135deg,var(--bg-1),var(--bg-2));
+  display:flex; flex-direction:column;
+  overflow-x:hidden;
+}
+
+/* topbar */
+.topbar{
+  display:flex; align-items:center; justify-content:space-between;
+  padding:18px 32px; backdrop-filter: blur(6px);
+}
+.brand a{ font-size:24px; color:var(--accent); text-decoration:none; font-weight:600; }
+.nav a{ margin-right:20px; color:var(--muted); text-decoration:none; font-weight:500; }
+.loginbtn{
+  padding:10px 16px; border-radius:14px; border:0; cursor:pointer;
+  background:transparent; color:var(--accent); font-weight:600;
+}
+
+/* background floating shapes */
+.bg-layer{ position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden; }
+.floating{
+  position: absolute;
+  width:220px; height:220px; background: radial-gradient(circle at 30% 30%, rgba(184,139,90,0.18), rgba(184,139,90,0.06));
+  border-radius:50%;
+  transform: translate3d(0,0,0);
+  animation: floatY calc(14s + var(--i) * 4s) ease-in-out infinite;
+  opacity:0.8;
+  left: calc(10% + var(--i) * 18%);
+  top: calc(6% + var(--i) * 14%);
+  filter: blur(8px);
+}
+@keyframes floatY{
+  0%{ transform: translateY(0) scale(1); }
+  50%{ transform: translateY(-36px) scale(1.05); }
+  100%{ transform: translateY(0) scale(1); }
+}
+
+/* main content */
+.main-content{ position:relative; z-index:2; padding:40px 20px; margin-top:30px; flex:1; display:flex; flex-direction:column; align-items:center; gap:32px; }
+.hero{ text-align:center; padding:48px 12px; max-width:880px; }
+.hero h1{ font-size:36px; margin-bottom:8px; color:#234; }
+.lead{ color:var(--muted); margin-bottom:18px; }
+.cta{ display:inline-block; padding:12px 20px; background:var(--accent); color:#fff; border-radius:12px; text-decoration:none; font-weight:600; box-shadow:0 6px 20px rgba(51,40,34,0.08); }
+
+/* about */
+.about{ max-width:900px; background:var(--glass); padding:20px; border-radius:12px; box-shadow:0 6px 20px rgba(0,0,0,0.05); }
+
+/* modal */
+.modal{ position:fixed; inset:0; display:flex; align-items:center; justify-content:center; z-index:40; background: rgba(12,12,12,0.25); visibility:hidden; opacity:0; transition:opacity .25s,visibility .25s; }
+.modal[aria-hidden="false"]{ visibility:visible; opacity:1; }
+.form-box{ width:360px; background:linear-gradient(180deg, rgba(255,255,255,0.92), rgba(255,255,255,0.86)); padding:20px; border-radius:14px; position:relative; box-shadow:0 10px 30px rgba(0,0,0,0.12); }
+.close-btn{ position:absolute; right:12px; top:8px; background:transparent; border:0; font-size:22px; cursor:pointer; color:#444; }
+.button-box{ width:260px; margin:8px auto; display:flex; gap:6px; align-items:center; justify-content:center; position:relative; }
+#btn-indicator{ position:absolute; left:0; top:0; width:50%; height:40px; background:var(--accent); border-radius:30px; transform:translateX(var(--btn-x,0)); transition:transform .25s; opacity:.12; }
+.toggle-btn{ background:transparent; border:0; padding:10px 6px; cursor:pointer; font-weight:600; color:#333; }
+.input-field{ width:100%; padding:12px 10px; margin:10px 0; border-radius:8px; border:1px solid rgba(0,0,0,0.08); background:transparent; }
+.submit-btn{ width:100%; padding:12px; border-radius:10px; border:0; cursor:pointer; background:var(--accent); color:white; font-weight:600; margin-top:8px; }
+
+/* footer */
+.footer{ text-align:center; padding:18px 12px; color:var(--muted); font-size:14px; }
+
+/* responsiveness */
+@media (max-width:640px){
+  .hero h1{ font-size:24px; }
+  .floating{ width:160px; height:160px; }
+}
+@media (max-width:400px){
+  .topbar{ flex-direction:column; align-items:flex-start; gap:12px; }
+  .nav a{ margin-right:12px; font-size:14px; }
+  .loginbtn{ padding:8px 12px; font-size:14px; }
+  .form-box{ width:280px; }
+  .button-box{ width:200px; }
+}

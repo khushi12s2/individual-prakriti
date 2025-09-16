@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Prakruti — Ayurvedic Body-Type</title>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="Home-style.css" />
+
+  <!-- Optional: include a Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div id="app" class="page-root">
+    <header class="topbar">
+      <div class="brand"><a href="#">prakruti</a></div>
+      <nav class="nav">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#quiz">Take Quiz</a>
+        <button class="loginbtn" id="open-login">Login / Register</button>
+      </nav>
+    </header>
+
+    <!-- Calm animated background (SVG + floating herbs) -->
+    <div class="bg-layer" id="bgLayer" aria-hidden="true">
+      <div class="floating" style="--i:0;"></div>
+      <div class="floating" style="--i:1;"></div>
+      <div class="floating" style="--i:2;"></div>
+      <div class="floating" style="--i:3;"></div>
+      <div class="floating" style="--i:4;"></div>
+    </div>
+
+    <main id="main" class="main-content">
+      <section id="home" class="hero">
+        <h1>Discover your prakruti gently</h1>
+        <p class="lead">A calm, Ayurvedic-first quiz and wellness suggestions.</p>
+        <a class="cta" href="Question.html">Start the Quiz</a>
+      </section>
+
+      <section id="about" class="about">
+        <h2>Ayurvedic Elements</h2>
+        <p>We use three qualities—Vata (air), Pitta (fire), Kapha (earth)—to gently assess your constitution.</p>
+      </section>
+    </main>
+
+    <!-- Login / Register modal -->
+    <div id="login-form" class="modal" aria-hidden="true" role="dialog" aria-modal="true">
+      <div class="form-box" role="document">
+        <button class="close-btn" id="close-login" aria-label="Close">&times;</button>
+        <div class="button-box">
+          <div id="btn-indicator" aria-hidden="true"></div>
+          <button type="button" id="btn-login" class="toggle-btn">Log In</button>
+          <button type="button" id="btn-register" class="toggle-btn">Register</button>
+        </div>
+
+        <form id="login" class="input-group-login" autocomplete="on">
+          <h3>Sign in</h3>
+          <input name="email" type="email" placeholder="Email" required class="input-field" />
+          <input name="password" type="password" placeholder="Password" required class="input-field" />
+          <label class="checkbox-inline"><input type="checkbox" name="remember" /> Remember me</label>
+          <button type="submit" class="submit-btn">Log In</button>
+        </form>
+
+        <form id="register" class="input-group-register" autocomplete="on" aria-hidden="true">
+          <h3>Create account</h3>
+          <input name="firstName" type="text" placeholder="First name" required class="input-field" />
+          <input name="lastName" type="text" placeholder="Last name" required class="input-field" />
+          <input name="email" type="email" placeholder="Email" required class="input-field" />
+          <input name="password" type="password" placeholder="Password" required class="input-field" />
+          <label class="checkbox-inline"><input type="checkbox" name="agree" /> I agree to terms</label>
+          <button type="submit" class="submit-btn">Register</button>
+        </form>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <small>© Prakruti — gentle ayurvedic guidance</small>
+    </footer>
+  </div>
+
+  <script src="home-script.js"></script>
+</body>
+</html>
